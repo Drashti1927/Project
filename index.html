@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operation: Annoy Her</title>
+<meta name="claude:search" content="A playful, private love-letter game for a girlfriend. It starts with a password, then runs a series of interactive rounds: multiple-choice quizzes, typed answers, a slider guessing game, two truths and a lie, a catch-the-hearts game and a hold-to-unlock button, ending with a typed love letter. Pink and lavender, serif headings, mobile-first. Similar to a couple quiz or anniversary game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
+<style>
+:root{--pink:#ff6f9f;--dark:#63334d;--muted:#a4778d;--bg:#fff3f7;--card:#fffafd;--line:#f1d5e1;--g1:#ffd9e8;--g2:#eadcff;--ok:#53b58b;--bad:#e98282;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--dark:#f8e6ee;--muted:#c4a0b2;--bg:#1d1419;--card:#2a1d24;--line:#4a2f3c;--g1:#3a1f2b;--g2:#2c2340}}
+:root[data-theme="dark"]{--dark:#f8e6ee;--muted:#c4a0b2;--bg:#1d1419;--card:#2a1d24;--line:#4a2f3c;--g1:#3a1f2b;--g2:#2c2340}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden],.gone{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--dark);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 10% 20%,var(--g1) 0,transparent 35%),radial-gradient(circle at 90% 80%,var(--g2) 0,transparent 35%);pointer-events:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{position:relative;z-index:1;max-width:720px;margin:auto;padding:22px 20px 70px}
+.top{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:2px;color:var(--muted);margin-bottom:26px}
+.top b{color:var(--pink)}
+.pinfo{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+.prog{height:7px;background:var(--line);border-radius:20px;overflow:hidden;margin-bottom:30px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#ff83ad,#c68aff);transition:width .5s}
+#stage.in{animation:appear .45s ease}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;color:var(--pink);font-weight:800;font-size:11px;margin-bottom:12px}
+.big{font-size:60px;display:block;margin-bottom:14px}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,8vw,56px);line-height:1.12;margin-bottom:16px;white-space:pre-line}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:26px;line-height:1.3;margin-bottom:16px}
+.desc{color:var(--muted);line-height:1.8;font-size:15px;margin-bottom:22px;white-space:pre-line}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 15px 50px #a85c7c14;margin-top:14px}
+.btn{border:0;background:var(--pink);color:#fff;padding:15px 24px;border-radius:15px;font-weight:800;transition:.2s;box-shadow:0 6px 15px #ff6f9f35;margin-top:16px}
+.btn:hover{transform:translateY(-2px)}
+.full{width:100%}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{padding:18px 12px;border:1px solid var(--line);background:var(--card);border-radius:16px;color:var(--dark);font-weight:700;min-height:64px;transition:.2s}
+.option:hover:not(:disabled){border-color:var(--pink);transform:translateY(-2px)}
+.option.ok{border:2px solid var(--ok)}.option.bad{border:2px solid var(--bad)}.option.pk{border:2px solid var(--pink)}
+.feedback{min-height:28px;margin-top:16px;font-weight:700;line-height:1.6;color:#b84c78}
+.field{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--dark)}
+.big-num{font-family:'Playfair Display',Georgia,serif;font-size:42px;text-align:center;margin:6px 0 12px;color:var(--pink)}
+.range{width:100%;accent-color:#ff6f9f}
+.muted{color:var(--muted);font-size:13px;margin-bottom:8px;text-align:center}
+.arena{position:relative;height:280px;border-radius:18px;background:var(--bg);border:1px dashed var(--line);overflow:hidden}
+.catch{position:absolute;font-size:34px;background:none;border:0;animation:pop .25s}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.hold{position:relative;overflow:hidden;isolation:isolate;user-select:none;touch-action:none}
+.hold .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#c64f7d;z-index:-1}
+.letter{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;line-height:2;white-space:pre-wrap;font-family:'Playfair Display',Georgia,serif;font-size:17px;min-height:180px}
+.small{font-size:12px;color:var(--muted);margin-top:16px;text-align:center}
+.heart{position:fixed;bottom:0;pointer-events:none;animation:float 5s linear forwards;z-index:60}
+@keyframes float{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#gate .field{max-width:280px;text-align:center}
+#gate .hint{color:var(--muted);font-size:14px;min-height:20px}
+@media(max-width:500px){.options{grid-template-columns:1fr}.panel{padding:20px 16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <span class="big">💌</span>
+  <h2 style="margin:0">Restricted area</h2>
+  <input id="pw" class="field" type="password" placeholder="Secret word" autocomplete="off">
+  <button id="go" class="btn" style="margin:0">Enter</button>
+  <div class="hint" id="hint"></div>
+</div>
+
+<div class="app gone" id="app">
+  <div class="top"><b>♥ LITTLE PROJECT</b><span>MADE WITH LOVE &amp; MISCHIEF</span></div>
+  <div class="pinfo"><span id="stageName"></span><span id="pct"></span></div>
+  <div class="prog"><div id="bar"></div></div>
+  <div id="stage"></div>
+</div>
+
+<script>
+/* ============ EDIT HERE ============
+   Step types: intro, quiz (one right answer), pick (no right answer), text (typed answer),
+   guess (slider), catch (tap hearts), hold (hold button), letter (always last).
+   For quiz: "answer" is the position of the right option, starting at 0. */
+const CFG = {
+  password: "Cutu Patootoo",
+  hint: "Hint: two silly nicknames put together… 😉",
+  footer: "Made with an unreasonable amount of love. ♥",
+  steps: [
+    {type:"intro", emoji:"💌", tag:"A very important announcement", title:"Welcome to\nyour examination, Drashti.", text:"You claim to know me. You claim to remember everything.\nLet’s put those claims to the test.", button:"I accept my fate →"},
+
+    {type:"quiz", tag:"Round 1 · The interrogation", q:"What is my biggest weakness?", options:["You","Food","Sleeping","My phone"], answer:2, right:"You know me too well. Sleep is undefeated. 😴", wrong:"WRONG?! I thought you knew me better. 😭"},
+
+    {type:"pick", tag:"Round 1 · The interrogation", emoji:"💋", q:"How do you like kissing me?", options:["Soft & gentle kisses","Wild, passionate kisses","Slow, sensual kisses","Playful, teasing kisses"], reactions:["The soft ones that make everything feel calm. ❤️","Someone's feeling bold. I like that. 😏","The kind where time forgets to move. 💗","Of course you would choose chaos. Come here. 😘"]},
+
+    {type:"text", tag:"Round 2 · A little memory", emoji:"💭", q:"Tell me one of your favourite moments of us.", placeholder:"A moment you wish you could relive…", right:"I'm keeping this memory safe. ❤️"},
+
+    {type:"guess", tag:"Round 3 · Numbers don’t lie", emoji:"🔢", q:"How many days have we been together?", min:0, max:2000, fromDate:"2023-03-29", tolerance:15, unit:"days", right:"You actually know our little timeline. 🥹", wrong:"The maths is not mathing, kitty. 😂"},
+
+    {type:"quiz", tag:"Round 4 · Two truths and a lie", emoji:"🕵️", q:"One of these about me is a LIE. Find it.", options:["I love you a lot ❤️","I love singing to you 🎶","I love sleeping 😴"], answer:2, right:"Caught the lie! You know me too well. ❤️", wrong:"Nope. You fell for it. Sleep is my one true love. 😈"},
+
+    {type:"text", tag:"Round 5 · Survival instincts", emoji:"🧟", q:"If we were stuck in a zombie apocalypse, what would my specific survival role be, and how long do you realistically think I'd last?", placeholder:"Be honest. I can take it. Probably…", right:"Your survival assessment has been officially documented. 💀"},
+
+    {type:"text", tag:"Round 5 · Expose my taste", emoji:"🎬", q:"What’s a movie or show you love that you're pretty sure I would roast the entire time?", placeholder:"Name the movie or show…", right:"I already have opinions and I haven't even watched it. 😂"},
+
+    {type:"pick", tag:"Round 6 · Impossible choices", emoji:"⚖️", q:"Choose your punishment.", options:["Listen to my endless stories","Admit I’m always right"], reactions:["You secretly love my stories. Don’t lie.","Finally. Some intelligence. 😂"]},
+
+    {type:"pick", tag:"Round 6 · Impossible choices", q:"What would you pick?", options:["A lifetime of annoying me","A lifetime of missing me"], reactions:["Congratulations. You’re stuck with me. ❤️","DENIED. Application rejected. Try again."]},
+
+    {type:"catch", tag:"Bonus round · Reflex test", emoji:"💗", q:"Catch 10 hearts before they vanish!", goal:10, right:"Reflexes: acceptable. Heart: stolen. 💘", after:"Continue →"},
+
+    {type:"hold", tag:"Final lock", emoji:"🏆", q:"You survived!", text:"Your patience deserves an award.\nOne last thing: press and hold the button until it unlocks.", label:"Hold to unlock 💗"},
+
+    {type:"letter", tag:"A little something for you", emoji:"💗", title:"For my Drashti.", text:`My Drashti,
+
+I think some of the things in life happen so softly that we do not even notice how rare they are until we glance back. A random chat. A silly joke. A voice we know well. A message that lands at the right time. To anyone these might seem like nothing.. Somehow these small things turn into the moments we want to hold on to forever.
+
+That is what you have become to me. Not just someone in my life. You are part of the things that make life feel warmer. Somewhere between our talks, our teasing, our laughter and all the nonsense we put each other through, you became one of my parts of being alive.
+
+I love that we have our small world. A world where the silliest things turn into running jokes. Where a simple "what are you doing?" can grow into a conversation.. Where I can call you my kitty, my piggy or my baby hippo and still somehow get away with it. I hope you know that every silly name carries a lot of love behind it. Even when I am annoying you. Especially when I am annoying you.
+
+I want to remember the versions of us just as much as the special ones. The talks that go nowhere and somehow mean everything. The times we laugh at things nobody else would get. The moments when one of us is being dramatic and the other is making it worse. The small updates about our days. The songs, the stories, the thoughts we share. I do not want to rush past these things while waiting for some perfect moment. These moments are already part of what makes us special.
+
+One day, I want there to be even more of them. I want the kind of memories that do not need a phone screen between us. Spontaneous plans. Long walks. Ridiculous pictures. Shared meals. Comfortable. Hugs that last longer than they probably should. I want to hear your laughter beside me, sing to you without worrying about a call ending and make memories with you that we will bring up years later and laugh about all over again.
+
+I hope you never feel that you have to be a version of yourself around me. Be excited. Be sleepy. Be silly. Be stubborn. Be emotional. Be completely unreasonable sometimes. You can tell me about the thing that made you happy or the heaviest thing on your mind. I want to know the details, the ones you think are unimportant. Especially those. Loving someone should leave room for them to simply be themselves. I want you to feel that room with me.
+
+If there is one thing I wish for us, it is that we never stop being curious about each other. That after countless conversations, we still find new things to ask, new things to learn, new ways to make each other laugh. I want us to keep collecting these pieces of life until one day we look back and realise we have built something incredibly precious without even noticing when it happened.
+
+So here is to you, Drashti. To my kitty, my piggy, my baby hippo and the girl who makes the most ordinary day worth remembering. Thank you for being part of my world and letting me be part of yours.
+
+When you read this again someday, I hope you remember that this was not written for a special occasion or because I needed a reason. It was written because, in the middle of a day, I thought of you and felt lucky that our paths crossed.
+
+Now come here. Collect your hug. No arguments accepted.
+
+Yours, always. ❤️` }
+
+  ]
+};
+/* ============ ENGINE ============ */
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,"").trim();
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const total=CFG.steps.length;
+let i=0,score=0,scored=0,timer=null;
+const clearT=()=>{if(timer){clearInterval(timer);timer=null}};
+const next=()=>{i++;render()};
+
+function heart(){const h=mk("div","heart",["💗","💕","❤️","✨"][Math.floor(Math.random()*4)]);h.style.left=Math.random()*100+"vw";h.style.fontSize=(18+Math.random()*18)+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),5200)}
+function head(box,s){if(s.tag)box.append(mk("div","eyebrow",s.tag));if(s.emoji)box.append(mk("span","big",s.emoji))}
+function panel(box,s){head(box,s);const p=mk("div","panel");p.append(mk("h2","",s.q));box.append(p);return p}
+function nextBtn(p,label){const b=mk("button","btn full",label||"Next →");b.style.display="none";b.onclick=next;p.append(b);return b}
+
+const R={};
+R.intro=(s,box)=>{head(box,s);box.append(mk("h1","",s.title),mk("p","desc",s.text));const p=mk("div","panel");const b=mk("button","btn full",s.button||"Start →");b.style.marginTop="0";b.onclick=next;p.append(b);box.append(p)};
+R.quiz=(s,box)=>{const p=panel(box,s),o=mk("div","options"),f=mk("div","feedback");p.append(o,f);const nb=nextBtn(p);
+  s.options.forEach((t,k)=>{const b=mk("button","option",t);b.onclick=()=>{[...o.children].forEach(x=>x.disabled=true);const ok=k===s.answer;scored++;if(ok)score++;b.classList.add(ok?"ok":"bad");if(!ok)o.children[s.answer].classList.add("ok");f.textContent=ok?s.right:s.wrong;nb.style.display="block"};o.append(b)})};
+R.pick=(s,box)=>{const p=panel(box,s),o=mk("div","options"),f=mk("div","feedback");p.append(o,f);const nb=nextBtn(p);
+  s.options.forEach((t,k)=>{const b=mk("button","option",t);b.onclick=()=>{[...o.children].forEach(x=>x.disabled=true);b.classList.add("pk");f.textContent=s.reactions[k];nb.style.display="block"};o.append(b)})};
+R.text=(s,box)=>{const p=panel(box,s),inp=mk("input","field"),go=mk("button","btn full","Submit"),f=mk("div","feedback");inp.placeholder=s.placeholder||"Type your answer";p.append(inp,go,f);const nb=nextBtn(p);let tries=0;
+  const done=()=>{inp.disabled=true;go.style.display="none";nb.style.display="block"};
+  const check=()=>{const v=norm(inp.value);if(!v)return;tries++;
+    if(!s.accept){f.textContent=s.right||"That’s going in the memory books. ❤️";done();return}
+    if(s.accept.some(a=>norm(a)===v)){score++;scored++;f.textContent=s.right;done()}
+    else if(tries>=3){scored++;f.textContent="The answer was: "+s.accept[0]+". "+s.wrong;done()}
+    else f.textContent=s.wrong+(tries===2&&s.hint?" Hint: "+s.hint:"")};
+  go.onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check()})};
+R.guess=(s,box)=>{const p=panel(box,s),val=mk("div","big-num"),r=mk("input","range"),go=mk("button","btn full","Lock it in"),f=mk("div","feedback");
+  const answer=s.fromDate
+    ? Math.floor((new Date(new Date().toDateString())-new Date(s.fromDate+"T00:00:00"))/86400000)
+    : s.answer;
+  r.type="range";r.min=s.min;r.max=Math.max(s.max,answer+200);r.value=Math.round((s.min+Number(r.max))/2);
+  const upd=()=>val.textContent=r.value+" "+(s.unit||"");upd();r.oninput=upd;p.append(val,r,go,f);const nb=nextBtn(p);
+  go.onclick=()=>{const ok=Math.abs(+r.value-answer)<=s.tolerance;scored++;if(ok)score++;r.disabled=true;go.style.display="none";f.textContent=(ok?s.right:s.wrong)+" (Answer: "+answer+" "+(s.unit||"")+")";nb.style.display="block"}};
+R.catch=(s,box)=>{const p=panel(box,s),c=mk("div","muted","0 / "+s.goal),area=mk("div","arena");p.append(c,area);const nb=nextBtn(p,s.after);let n=0;
+  const spawn=()=>{if(n>=s.goal)return;const h=mk("button","catch",["💗","💕","💘"][Math.floor(Math.random()*3)]);h.style.left=Math.random()*82+"%";h.style.top=Math.random()*78+"%";
+    h.onclick=()=>{h.remove();n++;c.textContent=n+" / "+s.goal;if(n>=s.goal){clearT();area.innerHTML="";area.append(mk("div","feedback",s.right));nb.style.display="block"}};
+    area.append(h);setTimeout(()=>h.remove(),1500)};
+  timer=setInterval(spawn,650);spawn()};
+R.hold=(s,box)=>{const p=panel(box,s);p.append(mk("p","desc",s.text||""));const b=mk("button","btn full hold",s.label||"Hold to unlock");const fill=mk("span","fill");b.prepend(fill);p.append(b);let t0=0,raf=0;
+  const tick=()=>{const pr=Math.min((performance.now()-t0)/1500,1);fill.style.width=pr*100+"%";if(pr>=1){next();return}raf=requestAnimationFrame(tick)};
+  b.addEventListener("pointerdown",e=>{e.preventDefault();t0=performance.now();raf=requestAnimationFrame(tick)});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{cancelAnimationFrame(raf);fill.style.width="0"}))};
+R.letter=(s,box)=>{head(box,s);box.append(mk("h1","",s.title||"Finally, just us."));
+  box.append(mk("p","desc",scored?"Final score: "+score+" out of "+scored+". "+(score===scored?"Perfect. Suspicious.":"We’ll work on that."):""));
+  const L=mk("div","letter");box.append(L,mk("p","small",CFG.footer));let k=0;
+  timer=setInterval(()=>{L.textContent+=s.text[k++];if(k>=s.text.length)clearT()},24);
+  for(let n=0;n<25;n++)setTimeout(heart,n*100);
+  $("bar").style.width="100%";$("pct").textContent="100% complete";$("stageName").textContent="Completed"};
+
+function render(){
+  clearT();const s=CFG.steps[i];const pct=Math.round(i/total*100);
+  $("bar").style.width=pct+"%";$("pct").textContent=pct+"% complete";$("stageName").textContent="Your suffering continues";
+  const box=$("stage");box.innerHTML="";box.classList.remove("in");void box.offsetWidth;box.classList.add("in");
+  window.scrollTo({top:0,behavior:"smooth"});R[s.type](s,box)
+}
+let passwordAttempts=0;
+function unlock(){
+  if($("pw").value.trim().toLowerCase()===CFG.password.toLowerCase()){
+    $("gate").classList.add("gone");$("app").classList.remove("gone");render()
+  } else {
+    passwordAttempts++;
+    if(passwordAttempts===1) $("hint").textContent="Nope. Try again, Drashti. 😌";
+    else if(passwordAttempts===2) $("hint").textContent=CFG.hint;
+    else $("hint").textContent="Okay, you win. The password is: "+CFG.password+" 💗";
+    $("pw").value="";
+  }
+}
+$("go").onclick=unlock;
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+</script>
+</body>
+</html>
